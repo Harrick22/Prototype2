@@ -414,7 +414,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 79
+    y: 24
     width: 261
     height: 907
   m_SerializedDataModeController:
@@ -1234,8 +1234,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Game\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 262
-    y: 79
+    x: 1
+    y: 24
     width: 1150
     height: 583
   m_SerializedDataModeController:
@@ -1373,8 +1373,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Inspector\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1414
-    y: 79
+    x: 1415
+    y: 24
     width: 505
     height: 907
   m_SerializedDataModeController:
@@ -1422,8 +1422,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Project\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 262
-    y: 688
+    x: 1
+    y: 633
     width: 1150
     height: 298
   m_SerializedDataModeController:
@@ -1467,7 +1467,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 74}
     m_SelectedIDs: c0d80000
     m_LastClickedID: 55488
-    m_ExpandedIDs: 000000006ebd000072bd000074bd000076bd000078bd0000acbe00001ec5000028c5000032c500003ac50000b6c5000024c600002ec6000050c600009cd0000066d5000098d50000b0d80000b8d8000000ca9a3b
+    m_ExpandedIDs: 00000000aabd0000acbd0000aebd0000b0bd0000b2bd0000b4bd0000b6bd0000b8bd0000babd0000bcbd0000bebd0000c0bd0000c2bd0000c4bd0000c6bd0000c8bd0000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1496,7 +1496,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-    m_ExpandedIDs: 000000006ebd000070bd000072bd000074bd000076bd000078bd0000
+    m_ExpandedIDs: 00000000aabd0000acbd0000aebd0000b0bd0000b2bd0000b4bd0000b6bd0000b8bd0000babd0000bcbd0000bebd0000c0bd0000c2bd0000c4bd0000c6bd0000c8bd0000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
