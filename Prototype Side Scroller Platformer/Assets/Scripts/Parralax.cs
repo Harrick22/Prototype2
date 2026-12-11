@@ -20,7 +20,7 @@ public class Parralax : MonoBehaviour
         }
 
         imageWidth = backgrounds[0].GetComponent<SpriteRenderer>().bounds.size.x;
-        Debug.Log(name + " width: " + imageWidth, this);
+       // Debug.Log(name + " width: " + imageWidth, this);
 
         // place them side by side: left, middle, right
         Vector3 middle = backgrounds[1].position;
@@ -34,9 +34,9 @@ public class Parralax : MonoBehaviour
         foreach (Transform bg in backgrounds)
         {
             SpriteRenderer sr = bg.GetComponent<SpriteRenderer>();
-            Debug.Log(name + " > " + bg.name +
-                      " | width " + sr.bounds.size.x +
-                      " | x " + bg.position.x, bg);
+           // Debug.Log(name + " > " + bg.name +
+                    //  " | width " + sr.bounds.size.x +
+                    //  " | x " + bg.position.x, bg);
         }
 
 
