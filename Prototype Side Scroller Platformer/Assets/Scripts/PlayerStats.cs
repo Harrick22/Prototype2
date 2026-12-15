@@ -17,7 +17,7 @@ public class PlayerStats : MonoBehaviour
 
         switch (p.type)
         {
-            case PowerUpType.Speed: SpeedMultiplier += p.amount; break;
+            case PowerUpType.Speed: SpeedMultiplier = Mathf.Min(SpeedMultiplier + p.amount, 2f); break;
             case PowerUpType.JumpHeight: JumpMultiplier += p.amount; break;
             case PowerUpType.Damage: DamageMultiplier += p.amount; break;
             case PowerUpType.Armour: Armour += Mathf.RoundToInt(p.amount); break;
