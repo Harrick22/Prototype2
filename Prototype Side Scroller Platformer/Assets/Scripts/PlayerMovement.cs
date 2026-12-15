@@ -10,15 +10,25 @@ public class PlayerMovement : MonoBehaviour
 
     public float runSpeed = 40f;
 
+    private PlayerStats stats;          
+
     float horizontalMove = 0f;
     bool jump = false;
     bool crouch = false;
 
-    // Update is called once per frame
+    void Awake()                       
+    {
+        stats = GetComponent<PlayerStats>();
+    }
+
+    
     void Update()
     {
 
-        horizontalMove = Input.GetAxisRaw("Horizontal") * runSpeed;
+        
+        horizontalMove = Input.GetAxisRaw("Horizontal") * runSpeed * stats.SpeedMultiplier;
+
+        controller.jumpMultiplier = stats.JumpMultiplier;
 
         animator.SetFloat("Speed", Mathf.Abs(horizontalMove));
 
@@ -39,14 +49,14 @@ public class PlayerMovement : MonoBehaviour
 
     }
 
-    public void OnLanding ()
+    public void OnLanding()
     {
         animator.SetBool("IsJumping", false);
     }
 
     void FixedUpdate()
     {
-        // Move our character
+        
         controller.Move(horizontalMove * Time.fixedDeltaTime, crouch, jump);
         jump = false;
     }
