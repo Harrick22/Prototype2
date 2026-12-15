@@ -9,14 +9,18 @@ public class PowerUpSpawn : MonoBehaviour
 
     private void Start()
     {
-        if (pool.Length == 0) return;
+        Debug.Log(name + ": pool " + pool.Length + ", points " + spawnPoints.Length + ", prefab " + (pickupPrefab != null));
+
+        if (pool.Length == 0 || pickupPrefab == null) return;
 
         foreach (Transform point in spawnPoints)
         {
-            if (Random.value > spawnChance) continue; // some points stay empty
+            if (Random.value > spawnChance) continue;
 
-            PowerPickup pickup = Instantiate(pickupPrefab, point.position, Quaternion.identity);
+            // 'transform' as the last argument makes the pickup a child of this spawner
+            PowerPickup pickup = Instantiate(pickupPrefab, point.position, Quaternion.identity, transform);
             pickup.Setup(pool[Random.Range(0, pool.Length)]);
+            Debug.Log("Spawned at " + point.position + ", sprite: " + pickup.GetComponent<SpriteRenderer>().sprite);
         }
     }
 }
