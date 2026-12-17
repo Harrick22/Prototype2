@@ -6,13 +6,17 @@ public class LevelGenerator : MonoBehaviour
     [SerializeField] private Transform player;
     [SerializeField] private Chunk startChunk;
     [SerializeField] private Chunk[] chunkPrefabs;
-    [SerializeField] private float spawnDistance = 30f;
+    [SerializeField] private float spawnDistance = 60f;
     [SerializeField] private float deleteDistance = 40f;
-    [SerializeField] private float minY = -10f;
-    [SerializeField] private float maxY = 15f;
+
+    [Header("Height control")]
+    [SerializeField] private float comfortRange = 3f;         // drifts this far from the start height freely
+    [SerializeField] private float maxHeightDifference = 8f;  // never goes further than this above or below it
 
     private readonly List<Chunk> chunks = new List<Chunk>();
     private Transform lastEnd;
+    private float baseY;
+    private bool warned;
 
     private void Start()
     {
@@ -25,6 +29,7 @@ public class LevelGenerator : MonoBehaviour
 
         chunks.Add(startChunk);
         lastEnd = startChunk.endPoint;
+        baseY = lastEnd.position.y; // the level tries to stay around this height
     }
 
     private void Update()
@@ -35,7 +40,7 @@ public class LevelGenerator : MonoBehaviour
         {
             if (!SpawnChunk())
             {
-                enabled = false; // stop, so it doesn't keep erroring
+                enabled = false;
                 break;
             }
             spawnedThisFrame++;
@@ -58,7 +63,7 @@ public class LevelGenerator : MonoBehaviour
             return false;
         }
 
-        if (prefab.endPoint.localPosition.x < 1f)
+        if (prefab.Width < 1f)
         {
             Debug.LogError(prefab.name + ": EndPoint must be to the RIGHT of the chunk's start (X greater than 1).");
             return false;
@@ -67,6 +72,8 @@ public class LevelGenerator : MonoBehaviour
         Chunk chunk = Instantiate(prefab, lastEnd.position, Quaternion.identity);
         chunks.Add(chunk);
         lastEnd = chunk.endPoint;
+
+        Debug.Log("Spawned " + chunk.name + " | change " + prefab.HeightChange + " | height from start " + (lastEnd.position.y - baseY));
         return true;
     }
 
@@ -74,22 +81,40 @@ public class LevelGenerator : MonoBehaviour
     {
         if (chunkPrefabs == null || chunkPrefabs.Length == 0) return null;
 
-        List<Chunk> valid = new List<Chunk>();
+        float offset = lastEnd.position.y - baseY;   // how far above (+) or below (-) the start height
+
+        List<Chunk> allowed = new List<Chunk>();     // stays inside the height limit
+        List<Chunk> steering = new List<Chunk>();    // brings the level back toward the start height
+
         foreach (Chunk c in chunkPrefabs)
         {
             if (c == null || c.endPoint == null) continue;
-            float newY = lastEnd.position.y + c.HeightChange;
-            if (newY >= minY && newY <= maxY) valid.Add(c);
+
+            float newOffset = offset + c.HeightChange;
+            if (Mathf.Abs(newOffset) <= maxHeightDifference) allowed.Add(c);
+            if (Mathf.Abs(newOffset) < Mathf.Abs(offset)) steering.Add(c);
         }
 
-        if (valid.Count == 0)
+        // Too far from the start height: only pick chunks that bring it back
+        if (Mathf.Abs(offset) > comfortRange)
         {
-            foreach (Chunk c in chunkPrefabs)
+            if (steering.Count > 0) return steering[Random.Range(0, steering.Count)];
+
+            if (!warned)
             {
-                if (c != null) valid.Add(c); // safety net
+                Debug.LogWarning("The level has drifted away from its start height, but no chunk brings it back. Add chunks that climb (or drop) to match.");
+                warned = true;
             }
         }
 
-        return valid.Count == 0 ? null : valid[Random.Range(0, valid.Count)];
+        if (allowed.Count > 0) return allowed[Random.Range(0, allowed.Count)];
+
+        // Nothing fits at all: pick any chunk so the level doesn't stop
+        List<Chunk> any = new List<Chunk>();
+        foreach (Chunk c in chunkPrefabs)
+        {
+            if (c != null && c.endPoint != null) any.Add(c);
+        }
+        return any.Count == 0 ? null : any[Random.Range(0, any.Count)];
     }
 }

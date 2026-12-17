@@ -6,6 +6,9 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject menuPanel;
     [SerializeField] private Button playButton;
     [SerializeField] private Button quitButton;
+    [SerializeField] private GameObject shopPanel;
+    [SerializeField] private Button shopButton;
+    [SerializeField] private Button backButton;
 
     private bool isOpen;
 
@@ -13,6 +16,8 @@ public class MainMenu : MonoBehaviour
     {
         playButton.onClick.AddListener(Play);
         quitButton.onClick.AddListener(Quit);
+        shopButton.onClick.AddListener(() => shopPanel.SetActive(true));
+        backButton.onClick.AddListener(() => shopPanel.SetActive(false));
     }
 
     private void Start()
@@ -36,7 +41,7 @@ public class MainMenu : MonoBehaviour
     public void Quit()
     {
 #if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false; // Application.Quit does nothing in the editor
+        UnityEditor.EditorApplication.isPlaying = false;
 #else
         Application.Quit();
 #endif
@@ -46,6 +51,7 @@ public class MainMenu : MonoBehaviour
     {
         isOpen = open;
         menuPanel.SetActive(open);
+        shopPanel.SetActive(false); // the shop always starts closed
         Time.timeScale = open ? 0f : 1f;
     }
 }
