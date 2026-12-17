@@ -4,21 +4,17 @@ using UnityEngine;
 public class StatsDisplay : MonoBehaviour
 {
     [SerializeField] private PlayerStats stats;
-
-    [Header("Pickups this run")]
     [SerializeField] private TMP_Text speedText;
     [SerializeField] private TMP_Text jumpText;
     [SerializeField] private TMP_Text damageText;
     [SerializeField] private TMP_Text armourText;
     [SerializeField] private TMP_Text healthText;
-
-    [Header("Permanent (shop)")]
     [SerializeField] private TMP_Text permanentSpeedText;
     [SerializeField] private TMP_Text permanentJumpText;
 
     private void OnEnable()
     {
-        Refresh(); // updates every time the panel opens
+        Refresh(); 
     }
 
     public void Refresh()

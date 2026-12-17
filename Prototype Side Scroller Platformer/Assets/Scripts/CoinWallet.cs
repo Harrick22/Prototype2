@@ -3,7 +3,7 @@ using UnityEngine;
 
 public static class CoinWallet
 {
-    private const string Key = "Coins";
+    private const string Key = "";
 
     public static event Action Changed;
 
@@ -13,7 +13,6 @@ public static class CoinWallet
     {
         PlayerPrefs.SetInt(Key, Coins + amount);
         PlayerPrefs.Save();
-        Debug.Log("Coins: " + Coins);
         Changed?.Invoke();
     }
 

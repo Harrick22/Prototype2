@@ -12,16 +12,14 @@ public class PlayerInventory : MonoBehaviour
     {
         if (slot < 0 || slot >= icons.Length)
         {
-            Debug.LogWarning("There is no slot " + slot + " for " + itemId);
+            
             return false;
         }
 
         items.Add(itemId);
         icons[slot].sprite = icon;
         icons[slot].enabled = true;
-        Debug.Log("Sprite: " + (icon != null ? icon.name : "NONE")
-    + " | put into: " + icons[slot].name + " inside " + icons[slot].transform.parent.name
-    + " | icon ticked: " + icons[slot].gameObject.activeSelf, icons[slot]);
+       
         return true;
     }
 

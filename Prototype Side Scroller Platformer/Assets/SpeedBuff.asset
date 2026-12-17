@@ -15,5 +15,5 @@ MonoBehaviour:
   id: SpeedBoots
   icon: {fileID: -8179888831550399598, guid: 4ff831acbc5fa94438c9befba64103c5, type: 3}
   type: 0
-  amount: 0.2
+  amount: 0.02
   slot: -1

@@ -14,7 +14,7 @@ public class InventoryToggle : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.I))
         {
             panel.SetActive(!panel.activeSelf);
-            Debug.Log("I pressed. Panel is now " + (panel.activeSelf ? "open" : "closed"));
+            
         }
     }
 }

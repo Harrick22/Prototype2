@@ -6,7 +6,7 @@ public class PowerPickup : MonoBehaviour
 
     private bool collected;
 
-    // Called by the spawner so one prefab can become any power-up.
+    
     public void Setup(PowerUpData newData)
     {
         data = newData;

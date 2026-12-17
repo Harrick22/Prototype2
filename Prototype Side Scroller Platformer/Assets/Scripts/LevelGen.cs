@@ -10,8 +10,8 @@ public class LevelGenerator : MonoBehaviour
     [SerializeField] private float deleteDistance = 40f;
 
     [Header("Height control")]
-    [SerializeField] private float comfortRange = 3f;         // drifts this far from the start height freely
-    [SerializeField] private float maxHeightDifference = 8f;  // never goes further than this above or below it
+    [SerializeField] private float comfortRange = 3f;         
+    [SerializeField] private float maxHeightDifference = 8f;  
 
     private readonly List<Chunk> chunks = new List<Chunk>();
     private Transform lastEnd;
@@ -22,14 +22,14 @@ public class LevelGenerator : MonoBehaviour
     {
         if (startChunk == null || startChunk.endPoint == null)
         {
-            Debug.LogError("Start Chunk is missing, or its End Point isn't set.");
+            
             enabled = false;
             return;
         }
 
         chunks.Add(startChunk);
         lastEnd = startChunk.endPoint;
-        baseY = lastEnd.position.y; // the level tries to stay around this height
+        baseY = lastEnd.position.y; 
     }
 
     private void Update()
@@ -59,13 +59,13 @@ public class LevelGenerator : MonoBehaviour
 
         if (prefab == null || prefab.endPoint == null)
         {
-            Debug.LogError("A chunk prefab has no End Point set.");
+            
             return false;
         }
 
         if (prefab.Width < 1f)
         {
-            Debug.LogError(prefab.name + ": EndPoint must be to the RIGHT of the chunk's start (X greater than 1).");
+            
             return false;
         }
 
@@ -73,7 +73,7 @@ public class LevelGenerator : MonoBehaviour
         chunks.Add(chunk);
         lastEnd = chunk.endPoint;
 
-        Debug.Log("Spawned " + chunk.name + " | change " + prefab.HeightChange + " | height from start " + (lastEnd.position.y - baseY));
+       
         return true;
     }
 
@@ -81,11 +81,10 @@ public class LevelGenerator : MonoBehaviour
     {
         if (chunkPrefabs == null || chunkPrefabs.Length == 0) return null;
 
-        float offset = lastEnd.position.y - baseY;   // how far above (+) or below (-) the start height
+        float offset = lastEnd.position.y - baseY;   
 
-        List<Chunk> allowed = new List<Chunk>();     // stays inside the height limit
-        List<Chunk> steering = new List<Chunk>();    // brings the level back toward the start height
-
+        List<Chunk> allowed = new List<Chunk>();     
+        List<Chunk> steering = new List<Chunk>();    
         foreach (Chunk c in chunkPrefabs)
         {
             if (c == null || c.endPoint == null) continue;
@@ -95,21 +94,21 @@ public class LevelGenerator : MonoBehaviour
             if (Mathf.Abs(newOffset) < Mathf.Abs(offset)) steering.Add(c);
         }
 
-        // Too far from the start height: only pick chunks that bring it back
+        
         if (Mathf.Abs(offset) > comfortRange)
         {
             if (steering.Count > 0) return steering[Random.Range(0, steering.Count)];
 
             if (!warned)
             {
-                Debug.LogWarning("The level has drifted away from its start height, but no chunk brings it back. Add chunks that climb (or drop) to match.");
+                
                 warned = true;
             }
         }
 
         if (allowed.Count > 0) return allowed[Random.Range(0, allowed.Count)];
 
-        // Nothing fits at all: pick any chunk so the level doesn't stop
+        
         List<Chunk> any = new List<Chunk>();
         foreach (Chunk c in chunkPrefabs)
         {

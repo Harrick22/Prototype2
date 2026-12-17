@@ -11,7 +11,7 @@ public class PlayerStats : MonoBehaviour
     public float SpeedMultiplier => 1f + permanentSpeed + runSpeed;
     public float JumpMultiplier => 1f + permanentJump + runJump;
 
-    // read by the stats screen
+   
     public float PermanentSpeedBonus => permanentSpeed;
     public float PermanentJumpBonus => permanentJump;
     public float RunSpeedBonus => runSpeed;
@@ -28,7 +28,7 @@ public class PlayerStats : MonoBehaviour
         RefreshPermanent();
     }
 
-    // Reads the saved shop upgrades. The shop calls this after a purchase.
+    
     public void RefreshPermanent()
     {
         permanentSpeed = PermanentUpgrades.GetBonus(PowerUpType.Speed);

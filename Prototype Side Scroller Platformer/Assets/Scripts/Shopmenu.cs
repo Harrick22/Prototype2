@@ -7,9 +7,9 @@ public class ShopMenu : MonoBehaviour
     [System.Serializable]
     public class Row
     {
-        public PowerUpType type;      // Speed or JumpHeight
+        public PowerUpType type;      
         public string label = "Speed";
-        public TMP_Text text;         // shows the level, bonus and cost
+        public TMP_Text text;        
         public Button buyButton;
     }
 
@@ -33,15 +33,15 @@ public class ShopMenu : MonoBehaviour
 
     private void Buy(Row row)
     {
-        Debug.Log("Buy clicked: " + row.label + " | coins " + CoinWallet.Coins + " | cost " + PermanentUpgrades.NextCost(row.type));
+       
 
         if (!PermanentUpgrades.TryBuy(row.type))
         {
-            Debug.Log("Purchase failed: not enough coins, or already at max level.");
+            
             return;
         }
 
-        if (stats != null) stats.RefreshPermanent(); // apply it straight away
+        if (stats != null) stats.RefreshPermanent(); 
         Refresh();
     }
 
@@ -69,18 +69,18 @@ public class ShopMenu : MonoBehaviour
     }
 
     // Testing only: in Play mode, right-click this component's header in the Inspector.
-    [ContextMenu("Give 100 coins")]
-    private void GiveCoins()
-    {
-        CoinWallet.Add(100);
-        Refresh();
-    }
+    
+   // private void GiveCoins()
+    //{
+     //   CoinWallet.Add(100);
+     //   Refresh();
+  // }
 
-    [ContextMenu("Reset all saves")]
-    private void ResetSaves()
-    {
-        PlayerPrefs.DeleteAll();
-        if (stats != null) stats.RefreshPermanent();
-        Refresh();
-    }
+    
+  //  private void ResetSaves()
+  //  {
+     //   PlayerPrefs.DeleteAll();
+     //   if (stats != null) stats.RefreshPermanent();
+      //  Refresh();
+   // }
 }

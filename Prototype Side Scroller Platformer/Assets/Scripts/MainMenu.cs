@@ -3,6 +3,8 @@ using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
+    public static bool SkipMenuNextLoad;   // set by the death screen's Restart button
+
     [SerializeField] private GameObject menuPanel;
     [SerializeField] private Button playButton;
     [SerializeField] private Button quitButton;
@@ -11,7 +13,6 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button backButton;
 
     private bool isOpen;
-
     private void Awake()
     {
         playButton.onClick.AddListener(Play);
@@ -19,26 +20,32 @@ public class MainMenu : MonoBehaviour
         shopButton.onClick.AddListener(OpenShop);
         backButton.onClick.AddListener(CloseShop);
     }
-
     private void Start()
     {
-        SetMenu(true);
+        if (SkipMenuNextLoad)
+        {
+            SkipMenuNextLoad = false;
+            SetMenu(false);   // restarted: jump straight into the run
+        }
+        else
+        {
+            SetMenu(true);    // normal start: show the menu
+        }
     }
-
     private void Update()
     {
+        if (DeathScreen.IsDead) return;   
+
         if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.P))
         {
-            if (shopPanel.activeSelf) CloseShop();   // from the shop, Escape goes back to the menu
+            if (shopPanel.activeSelf) CloseShop();
             else SetMenu(!isOpen);
         }
     }
-
     public void Play()
     {
         SetMenu(false);
     }
-
     public void Quit()
     {
 #if UNITY_EDITOR
@@ -47,24 +54,21 @@ public class MainMenu : MonoBehaviour
         Application.Quit();
 #endif
     }
-
     private void OpenShop()
     {
-        menuPanel.SetActive(false);   // the main menu disappears completely
+        menuPanel.SetActive(false);
         shopPanel.SetActive(true);
     }
-
     private void CloseShop()
     {
         shopPanel.SetActive(false);
-        menuPanel.SetActive(true);    // back to the main menu
+        menuPanel.SetActive(true);
     }
-
     private void SetMenu(bool open)
     {
         isOpen = open;
         menuPanel.SetActive(open);
-        shopPanel.SetActive(false);   // the shop always starts closed
+        shopPanel.SetActive(false);
         Time.timeScale = open ? 0f : 1f;
     }
 }

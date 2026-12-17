@@ -15,5 +15,5 @@ MonoBehaviour:
   id: JumpBoost
   icon: {fileID: 8272219906766302997, guid: be6ab6a2f4cceb849bfad7183f9e46e0, type: 3}
   type: 1
-  amount: 0.2
+  amount: 0.02
   slot: -1
