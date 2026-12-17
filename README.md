@@ -1,5 +1,6 @@
 # ArchAngels Folly
 Game-Dev
+Team - WynnGaming
 Author - Jay Fox
 
 Game Title - Archangels Folly
