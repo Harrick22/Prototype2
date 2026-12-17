@@ -33,7 +33,13 @@ public class ShopMenu : MonoBehaviour
 
     private void Buy(Row row)
     {
-        if (!PermanentUpgrades.TryBuy(row.type)) return;
+        Debug.Log("Buy clicked: " + row.label + " | coins " + CoinWallet.Coins + " | cost " + PermanentUpgrades.NextCost(row.type));
+
+        if (!PermanentUpgrades.TryBuy(row.type))
+        {
+            Debug.Log("Purchase failed: not enough coins, or already at max level.");
+            return;
+        }
 
         if (stats != null) stats.RefreshPermanent(); // apply it straight away
         Refresh();

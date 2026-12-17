@@ -10,6 +10,13 @@ public class PlayerStats : MonoBehaviour
 
     public float SpeedMultiplier => 1f + permanentSpeed + runSpeed;
     public float JumpMultiplier => 1f + permanentJump + runJump;
+
+    // read by the stats screen
+    public float PermanentSpeedBonus => permanentSpeed;
+    public float PermanentJumpBonus => permanentJump;
+    public float RunSpeedBonus => runSpeed;
+    public float RunJumpBonus => runJump;
+
     public float DamageMultiplier { get; private set; } = 1f;
     public int Armour { get; private set; }
     public int MaxHealthBonus { get; private set; }

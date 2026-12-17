@@ -16,8 +16,8 @@ public class MainMenu : MonoBehaviour
     {
         playButton.onClick.AddListener(Play);
         quitButton.onClick.AddListener(Quit);
-        shopButton.onClick.AddListener(() => shopPanel.SetActive(true));
-        backButton.onClick.AddListener(() => shopPanel.SetActive(false));
+        shopButton.onClick.AddListener(OpenShop);
+        backButton.onClick.AddListener(CloseShop);
     }
 
     private void Start()
@@ -29,7 +29,8 @@ public class MainMenu : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.P))
         {
-            SetMenu(!isOpen);
+            if (shopPanel.activeSelf) CloseShop();   // from the shop, Escape goes back to the menu
+            else SetMenu(!isOpen);
         }
     }
 
@@ -47,11 +48,23 @@ public class MainMenu : MonoBehaviour
 #endif
     }
 
+    private void OpenShop()
+    {
+        menuPanel.SetActive(false);   // the main menu disappears completely
+        shopPanel.SetActive(true);
+    }
+
+    private void CloseShop()
+    {
+        shopPanel.SetActive(false);
+        menuPanel.SetActive(true);    // back to the main menu
+    }
+
     private void SetMenu(bool open)
     {
         isOpen = open;
         menuPanel.SetActive(open);
-        shopPanel.SetActive(false); // the shop always starts closed
+        shopPanel.SetActive(false);   // the shop always starts closed
         Time.timeScale = open ? 0f : 1f;
     }
 }
